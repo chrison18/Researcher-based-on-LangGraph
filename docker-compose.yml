@@ -1,0 +1,14 @@
+version: "3.8"
+
+services:
+  research-agent:
+    build: .
+    container_name: research-agent-backend
+    ports:
+      - "8001:8001"
+    env_file:
+      - .env
+    volumes:
+      # checkpoint 数据持久化到宿主机
+      - ./checkpoints:/app/checkpoints
+    restart: unless-stopped
