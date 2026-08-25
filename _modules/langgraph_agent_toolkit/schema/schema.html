@@ -1,0 +1,702 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>langgraph_agent_toolkit.schema.schema &mdash; langgraph-agent-toolkit</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+
+  
+    <link rel="canonical" href="https://kryvokhyzha.github.io/langgraph-agent-toolkit/_modules/langgraph_agent_toolkit/schema/schema.html" />
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=aa3b121e"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+    <a href="../../../index.html">
+        <p class="project-name">langgraph-agent-toolkit</p>
+        
+    </a>
+
+    
+
+    <div class="project-description"></div>
+
+    
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User Guide:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../installation.html">Installation Options</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../environment_setup.html">Environment Setup</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../usage.html">Usage Guide</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing.html">Contributing</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">langgraph-agent-toolkit</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">langgraph_agent_toolkit.schema.schema</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for langgraph_agent_toolkit.schema.schema</h1><div class="highlight"><pre>
+<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span><span class="p">,</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">NotRequired</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pydantic</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseModel</span><span class="p">,</span> <span class="n">Field</span><span class="p">,</span> <span class="n">field_validator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing_extensions</span><span class="w"> </span><span class="kn">import</span> <span class="n">TypedDict</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">langgraph_agent_toolkit.core.settings</span><span class="w"> </span><span class="kn">import</span> <span class="n">settings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langgraph_agent_toolkit.helper.constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">DEFAULT_MODEL_PARAMETER_VALUES</span><span class="p">,</span>
+    <span class="n">get_default_agent</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<div class="viewcode-block" id="AgentInfo">
+<a class="viewcode-back" href="../../../generated/langgraph_agent_toolkit.schema.schema.html#langgraph_agent_toolkit.schema.AgentInfo">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">AgentInfo</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Info about an available agent."""</span>
+
+    <span class="n">key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Agent key."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"langgraph-supervisor-agent"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">description</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Description of the agent."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"A research assistant."</span><span class="p">],</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="ServiceMetadata">
+<a class="viewcode-back" href="../../../generated/langgraph_agent_toolkit.schema.schema.html#langgraph_agent_toolkit.schema.ServiceMetadata">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ServiceMetadata</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Metadata about the service including available agents and models."""</span>
+
+    <span class="n">agents</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">AgentInfo</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"List of available agents."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">default_agent</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Default agent used when none is specified."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="n">get_default_agent</span><span class="p">()],</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="UserComplexInput">
+<a class="viewcode-back" href="../../../generated/langgraph_agent_toolkit.schema.schema.html#langgraph_agent_toolkit.schema.UserComplexInput">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">UserComplexInput</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Basic user input for the agent, supporting dynamic fields."""</span>
+
+    <span class="n">message</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="p">(</span>
+            <span class="s2">"User input to the agent: either plain text, or a list of LangChain content blocks for "</span>
+            <span class="s2">"multimodal input. Each block is {'type': 'text'|'image'|'file'|'audio'|'video', ...} with "</span>
+            <span class="s2">"'text', a 'url', or 'base64'+'mime_type'. LangChain translates blocks to the provider's "</span>
+            <span class="s2">"native format, so the chosen model must support the modality."</span>
+        <span class="p">),</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span>
+            <span class="s2">"What is the weather in Tokyo?"</span><span class="p">,</span>
+            <span class="p">[</span>
+                <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"text"</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">:</span> <span class="s2">"Describe this image."</span><span class="p">},</span>
+                <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"image"</span><span class="p">,</span> <span class="s2">"url"</span><span class="p">:</span> <span class="s2">"https://example.com/image.jpg"</span><span class="p">},</span>
+            <span class="p">],</span>
+            <span class="p">[</span>
+                <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"text"</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">:</span> <span class="s2">"Summarize this document."</span><span class="p">},</span>
+                <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"file"</span><span class="p">,</span> <span class="s2">"base64"</span><span class="p">:</span> <span class="s2">"&lt;base64-bytes&gt;"</span><span class="p">,</span> <span class="s2">"mime_type"</span><span class="p">:</span> <span class="s2">"application/pdf"</span><span class="p">},</span>
+            <span class="p">],</span>
+        <span class="p">],</span>
+    <span class="p">)</span>
+
+    <span class="n">model_config</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"extra"</span><span class="p">:</span> <span class="s2">"allow"</span>  <span class="c1"># allow unknown fields</span>
+    <span class="p">}</span>
+
+    <span class="nd">@field_validator</span><span class="p">(</span><span class="s2">"message"</span><span class="p">)</span>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_validate_content_blocks</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="s2">"str | list[dict[str, Any]] | None"</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Lightly validate multimodal content blocks; LangChain does the deep validation downstream."""</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">value</span>
+        <span class="n">allowed</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"text"</span><span class="p">,</span> <span class="s2">"image"</span><span class="p">,</span> <span class="s2">"file"</span><span class="p">,</span> <span class="s2">"audio"</span><span class="p">,</span> <span class="s2">"video"</span><span class="p">}</span>
+        <span class="c1"># Any recognized content source. Kept permissive on purpose so valid alternative forms</span>
+        <span class="c1"># (file_id, id, source_type, ...) are not rejected — only blocks that carry no content</span>
+        <span class="c1"># reference at all (e.g. {"type": "image"}) fail here; LangChain does the deep validation.</span>
+        <span class="n">content_keys</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"url"</span><span class="p">,</span> <span class="s2">"base64"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">,</span> <span class="s2">"file_id"</span><span class="p">,</span> <span class="s2">"id"</span><span class="p">,</span> <span class="s2">"source_type"</span><span class="p">,</span> <span class="s2">"source"</span><span class="p">,</span> <span class="s2">"path"</span><span class="p">}</span>
+        <span class="n">media_count</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">block</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">block</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">"type"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">block</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"content block </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2"> must be a dict with a 'type' field"</span><span class="p">)</span>
+            <span class="n">btype</span> <span class="o">=</span> <span class="n">block</span><span class="p">[</span><span class="s2">"type"</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">btype</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">allowed</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"content block </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2"> has unsupported type </span><span class="si">{</span><span class="n">btype</span><span class="si">!r}</span><span class="s2">; expected one of </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">allowed</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">btype</span> <span class="o">==</span> <span class="s2">"text"</span><span class="p">:</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"text"</span><span class="p">),</span> <span class="nb">str</span><span class="p">):</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"content block </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2"> of type 'text' must include a string 'text' field"</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">media_count</span> <span class="o">+=</span> <span class="mi">1</span>
+                <span class="k">if</span> <span class="n">block</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"base64"</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"mime_type"</span><span class="p">),</span> <span class="nb">str</span><span class="p">):</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">"content block </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2"> of type </span><span class="si">{</span><span class="n">btype</span><span class="si">!r}</span><span class="s2"> must include a string 'mime_type' when using 'base64'"</span>
+                    <span class="p">)</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="nb">any</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">k</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">content_keys</span><span class="p">):</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">"content block </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2"> of type </span><span class="si">{</span><span class="n">btype</span><span class="si">!r}</span><span class="s2"> must include a content source "</span>
+                        <span class="s2">"(e.g. a 'url', or 'base64' + 'mime_type')"</span>
+                    <span class="p">)</span>
+        <span class="n">max_attachments</span> <span class="o">=</span> <span class="n">settings</span><span class="o">.</span><span class="n">MULTIMODAL_MAX_ATTACHMENTS</span>
+        <span class="k">if</span> <span class="n">max_attachments</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">media_count</span> <span class="o">&gt;</span> <span class="n">max_attachments</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"too many attachments: </span><span class="si">{</span><span class="n">media_count</span><span class="si">}</span><span class="s2"> (max </span><span class="si">{</span><span class="n">max_attachments</span><span class="si">}</span><span class="s2">); "</span>
+                <span class="sa">f</span><span class="s2">"adjust MULTIMODAL_MAX_ATTACHMENTS to change the limit"</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="n">value</span></div>
+
+
+
+<div class="viewcode-block" id="UserInput">
+<a class="viewcode-back" href="../../../generated/langgraph_agent_toolkit.schema.schema.html#langgraph_agent_toolkit.schema.UserInput">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">UserInput</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Basic user input for the agent."""</span>
+
+    <span class="nb">input</span><span class="p">:</span> <span class="n">UserComplexInput</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Structured input from the user, including a message and optional dynamic fields."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span>
+            <span class="p">{</span>
+                <span class="s2">"message"</span><span class="p">:</span> <span class="s2">"What is the weather in Tokyo?"</span><span class="p">,</span>
+            <span class="p">}</span>
+        <span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">model_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">title</span><span class="o">=</span><span class="s2">"Model"</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"LLM Model Name to use for the agent."</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"gpt-3.5-turbo"</span><span class="p">,</span> <span class="s2">"gpt-4o"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">model_provider</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">title</span><span class="o">=</span><span class="s2">"Model Provider"</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"LLM Model Provider to use for the agent."</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"openai"</span><span class="p">,</span> <span class="s2">"anthropic"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">model_config_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">title</span><span class="o">=</span><span class="s2">"Model Configuration Key"</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Key for predefined model configuration in MODEL_CONFIGS."</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"gpt4o"</span><span class="p">,</span> <span class="s2">"gemini"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">thread_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Thread ID to persist and continue a multi-turn conversation."</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"847c6285-8fc9-4560-a83f-4e6285809254"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">user_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"User ID to persist in observability platform and share long-term memory."</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"521c0a60-ea75-43fa-a793-a4cf11e013ae"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">agent_config</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Additional configuration to pass through to the agent"</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="p">{},</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span>
+            <span class="p">{</span>
+                <span class="s2">"checkpointer_params"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"k"</span><span class="p">:</span> <span class="mi">6</span><span class="p">},</span>
+                <span class="o">**</span><span class="n">DEFAULT_MODEL_PARAMETER_VALUES</span><span class="p">,</span>
+            <span class="p">},</span>
+        <span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">recursion_limit</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Recursion limit for the agent."</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="n">settings</span><span class="o">.</span><span class="n">DEFAULT_RECURSION_LIMIT</span><span class="p">],</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="StreamInput">
+<a class="viewcode-back" href="../../../generated/langgraph_agent_toolkit.schema.schema.html#langgraph_agent_toolkit.schema.StreamInput">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">StreamInput</span><span class="p">(</span><span class="n">UserInput</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""User input for streaming the agent's response."""</span>
+
+    <span class="n">stream_tokens</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Whether to stream LLM tokens to the client."</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="ToolCall">
+<a class="viewcode-back" href="../../../generated/langgraph_agent_toolkit.schema.schema.html#langgraph_agent_toolkit.schema.ToolCall">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ToolCall</span><span class="p">(</span><span class="n">TypedDict</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Represents a request to call a tool."""</span>
+
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+<span class="w">    </span><span class="sd">"""The name of the tool to be called."""</span>
+    <span class="n">args</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
+<span class="w">    </span><span class="sd">"""The arguments to the tool call."""</span>
+    <span class="nb">id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+<span class="w">    </span><span class="sd">"""An identifier associated with the tool call."""</span>
+    <span class="nb">type</span><span class="p">:</span> <span class="n">NotRequired</span><span class="p">[</span><span class="n">Literal</span><span class="p">[</span><span class="s2">"tool_call"</span><span class="p">]]</span></div>
+
+
+
+<div class="viewcode-block" id="ChatMessage">
+<a class="viewcode-back" href="../../../generated/langgraph_agent_toolkit.schema.schema.html#langgraph_agent_toolkit.schema.ChatMessage">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ChatMessage</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Message in a chat."""</span>
+
+    <span class="nb">type</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"human"</span><span class="p">,</span> <span class="s2">"ai"</span><span class="p">,</span> <span class="s2">"tool"</span><span class="p">,</span> <span class="s2">"custom"</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Role of the message."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"human"</span><span class="p">,</span> <span class="s2">"ai"</span><span class="p">,</span> <span class="s2">"tool"</span><span class="p">,</span> <span class="s2">"custom"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">content</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Content of the message."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"Hello, world!"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">tool_calls</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ToolCall</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Tool calls in the message."</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="p">[],</span>
+    <span class="p">)</span>
+    <span class="n">tool_call_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Tool call that this message is responding to."</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"call_Jja7J89XsjrOLA5r!MEOW!SL"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">run_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Run ID of the message."</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"847c6285-8fc9-4560-a83f-4e6285809254"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">response_metadata</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Response metadata. For example: response headers, logprobs, token counts."</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="p">{},</span>
+    <span class="p">)</span>
+    <span class="n">custom_data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Custom message data."</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="p">{},</span>
+    <span class="p">)</span>
+
+<div class="viewcode-block" id="ChatMessage.pretty_repr">
+<a class="viewcode-back" href="../../../generated/langgraph_agent_toolkit.schema.schema.html#langgraph_agent_toolkit.schema.ChatMessage.pretty_repr">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">pretty_repr</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Get a pretty representation of the message."""</span>
+        <span class="n">base_title</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">type</span><span class="o">.</span><span class="n">title</span><span class="p">()</span> <span class="o">+</span> <span class="s2">" Message"</span>
+        <span class="n">padded</span> <span class="o">=</span> <span class="s2">" "</span> <span class="o">+</span> <span class="n">base_title</span> <span class="o">+</span> <span class="s2">" "</span>
+        <span class="n">sep_len</span> <span class="o">=</span> <span class="p">(</span><span class="mi">80</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">padded</span><span class="p">))</span> <span class="o">//</span> <span class="mi">2</span>
+        <span class="n">sep</span> <span class="o">=</span> <span class="s2">"="</span> <span class="o">*</span> <span class="n">sep_len</span>
+        <span class="n">second_sep</span> <span class="o">=</span> <span class="n">sep</span> <span class="o">+</span> <span class="s2">"="</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">padded</span><span class="p">)</span> <span class="o">%</span> <span class="mi">2</span> <span class="k">else</span> <span class="n">sep</span>
+        <span class="n">title</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">sep</span><span class="si">}{</span><span class="n">padded</span><span class="si">}{</span><span class="n">second_sep</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">title</span><span class="si">}</span><span class="se">\n\n</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">content</span><span class="si">}</span><span class="s2">"</span></div>
+
+
+<div class="viewcode-block" id="ChatMessage.pretty_print">
+<a class="viewcode-back" href="../../../generated/langgraph_agent_toolkit.schema.schema.html#langgraph_agent_toolkit.schema.ChatMessage.pretty_print">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">pretty_print</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pretty_repr</span><span class="p">())</span>  <span class="c1"># noqa: T201</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="StreamChunk">
+<a class="viewcode-back" href="../../../generated/langgraph_agent_toolkit.schema.schema.html#langgraph_agent_toolkit.schema.StreamChunk">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">StreamChunk</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A single chunk of a JSON Lines (NDJSON) agent stream.</span>
+
+<span class="sd">    One StreamChunk is emitted per line by the ``/stream/jsonl`` endpoint:</span>
+
+<span class="sd">    - ``type="token"``   -&gt; ``content`` is an incremental token string.</span>
+<span class="sd">    - ``type="message"`` -&gt; ``content`` is a complete :class:`ChatMessage`.</span>
+<span class="sd">    - ``type="error"``   -&gt; ``content`` is an error description string.</span>
+<span class="sd">    """</span>
+
+    <span class="nb">type</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"token"</span><span class="p">,</span> <span class="s2">"message"</span><span class="p">,</span> <span class="s2">"error"</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">"The kind of chunk."</span><span class="p">)</span>
+    <span class="n">content</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">ChatMessage</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">"Token text, a full ChatMessage, or an error string."</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="ErrorResponse">
+<a class="viewcode-back" href="../../../generated/langgraph_agent_toolkit.schema.schema.html#langgraph_agent_toolkit.schema.ErrorResponse">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ErrorResponse</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Standard error response body returned by the service's exception handlers."""</span>
+
+    <span class="n">detail</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">"Human-readable error message."</span><span class="p">)</span>
+    <span class="n">error_code</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">description</span><span class="o">=</span><span class="s2">"Stable machine-readable error code, when present."</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="Feedback">
+<a class="viewcode-back" href="../../../generated/langgraph_agent_toolkit.schema.schema.html#langgraph_agent_toolkit.schema.Feedback">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Feedback</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Feedback for a run, to record to LangSmith."""</span>
+
+    <span class="n">run_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Run ID to record feedback for."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"847c6285-8fc9-4560-a83f-4e6285809254"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Feedback key."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"human-feedback-stars"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">score</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Feedback score."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="mf">0.8</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">user_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"User ID to associate with the feedback."</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"521c0a60-ea75-43fa-a793-a4cf11e013ae"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">kwargs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Additional feedback kwargs, passed to LangSmith."</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="p">{},</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[{</span><span class="s2">"comment"</span><span class="p">:</span> <span class="s2">"In-line human feedback"</span><span class="p">}],</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="FeedbackResponse">
+<a class="viewcode-back" href="../../../generated/langgraph_agent_toolkit.schema.schema.html#langgraph_agent_toolkit.schema.FeedbackResponse">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">FeedbackResponse</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Response after recording feedback."""</span>
+
+    <span class="n">status</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"success"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"success"</span>
+    <span class="n">run_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Run ID for which feedback was recorded."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"847c6285-8fc9-4560-a83f-4e6285809254"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">message</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Descriptive message about the feedback operation."</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="s2">"Feedback recorded successfully."</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="MessageInput">
+<a class="viewcode-back" href="../../../generated/langgraph_agent_toolkit.schema.schema.html#langgraph_agent_toolkit.schema.MessageInput">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">MessageInput</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Input for a message to be added to the chat history."""</span>
+
+    <span class="nb">type</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"human"</span><span class="p">,</span> <span class="s2">"ai"</span><span class="p">,</span> <span class="s2">"tool"</span><span class="p">,</span> <span class="s2">"custom"</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Role of the message."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"human"</span><span class="p">,</span> <span class="s2">"ai"</span><span class="p">,</span> <span class="s2">"tool"</span><span class="p">,</span> <span class="s2">"custom"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">content</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Content of the message."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"Hello, world!"</span><span class="p">],</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="AddMessagesInput">
+<a class="viewcode-back" href="../../../generated/langgraph_agent_toolkit.schema.schema.html#langgraph_agent_toolkit.schema.AddMessagesInput">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">AddMessagesInput</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Input for adding messages to the chat history."""</span>
+
+    <span class="n">thread_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Thread ID to persist and continue a multi-turn conversation."</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"847c6285-8fc9-4560-a83f-4e6285809254"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">user_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"User ID to persist in observability platform and share long-term memory."</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"521c0a60-ea75-43fa-a793-a4cf11e013ae"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">messages</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">MessageInput</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"List of messages to add to the chat history."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span>
+            <span class="p">[</span>
+                <span class="p">{</span>
+                    <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"human"</span><span class="p">,</span>
+                    <span class="s2">"content"</span><span class="p">:</span> <span class="s2">"Hello, how are you?"</span><span class="p">,</span>
+                <span class="p">},</span>
+                <span class="p">{</span>
+                    <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"ai"</span><span class="p">,</span>
+                    <span class="s2">"content"</span><span class="p">:</span> <span class="s2">"I'm doing well, thank you! How can I assist you today?"</span><span class="p">,</span>
+                <span class="p">},</span>
+            <span class="p">]</span>
+        <span class="p">],</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="AddMessagesResponse">
+<a class="viewcode-back" href="../../../generated/langgraph_agent_toolkit.schema.schema.html#langgraph_agent_toolkit.schema.AddMessagesResponse">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">AddMessagesResponse</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Response after adding messages to the chat history."""</span>
+
+    <span class="n">status</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"success"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"success"</span>
+    <span class="n">thread_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Thread ID for which the message was added."</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"847c6285-8fc9-4560-a83f-4e6285809254"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">user_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"User ID associated with the message."</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"521c0a60-ea75-43fa-a793-a4cf11e013ae"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">message</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Descriptive message about the operation."</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="s2">"Messages added successfully."</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="ClearHistoryInput">
+<a class="viewcode-back" href="../../../generated/langgraph_agent_toolkit.schema.schema.html#langgraph_agent_toolkit.schema.ClearHistoryInput">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ClearHistoryInput</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Input for clearing messages from the chat history."""</span>
+
+    <span class="n">thread_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Thread ID to persist and continue a multi-turn conversation."</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"847c6285-8fc9-4560-a83f-4e6285809254"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">user_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"User ID to persist in observability platform and share long-term memory."</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"521c0a60-ea75-43fa-a793-a4cf11e013ae"</span><span class="p">],</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="ClearHistoryResponse">
+<a class="viewcode-back" href="../../../generated/langgraph_agent_toolkit.schema.schema.html#langgraph_agent_toolkit.schema.ClearHistoryResponse">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ClearHistoryResponse</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Response after clearing messages from the chat history."""</span>
+
+    <span class="n">status</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"success"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"success"</span>
+    <span class="n">thread_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Thread ID for which the messages were cleared."</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"847c6285-8fc9-4560-a83f-4e6285809254"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">user_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"User ID associated with the operation."</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"521c0a60-ea75-43fa-a793-a4cf11e013ae"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">message</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Descriptive message about the operation."</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="s2">"Messages cleared successfully."</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="ChatHistoryInput">
+<a class="viewcode-back" href="../../../generated/langgraph_agent_toolkit.schema.schema.html#langgraph_agent_toolkit.schema.ChatHistoryInput">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ChatHistoryInput</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Input for retrieving chat history."""</span>
+
+    <span class="n">thread_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Thread ID to persist and continue a multi-turn conversation."</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"847c6285-8fc9-4560-a83f-4e6285809254"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">user_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"User ID to persist in observability platform and share long-term memory."</span><span class="p">,</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"521c0a60-ea75-43fa-a793-a4cf11e013ae"</span><span class="p">],</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="ChatHistory">
+<a class="viewcode-back" href="../../../generated/langgraph_agent_toolkit.schema.schema.html#langgraph_agent_toolkit.schema.ChatHistory">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ChatHistory</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+    <span class="n">messages</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">ChatMessage</span><span class="p">]</span></div>
+
+
+
+<div class="viewcode-block" id="HealthCheck">
+<a class="viewcode-back" href="../../../generated/langgraph_agent_toolkit.schema.schema.html#langgraph_agent_toolkit.schema.HealthCheck">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">HealthCheck</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Response model to validate and return when performing a health check."""</span>
+
+    <span class="n">content</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="o">...</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Health status of the service."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"healthy"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">version</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="o">...</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Version of the service."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"1.0.0"</span><span class="p">],</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="LivenessResponse">
+<a class="viewcode-back" href="../../../generated/langgraph_agent_toolkit.schema.schema.html#langgraph_agent_toolkit.schema.LivenessResponse">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">LivenessResponse</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Response model for liveness probe - checks if the process is alive."""</span>
+
+    <span class="n">status</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"alive"</span><span class="p">,</span> <span class="s2">"unhealthy"</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Liveness status of the service."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"alive"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">version</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Version of the service."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"1.0.0"</span><span class="p">],</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="ReadinessResponse">
+<a class="viewcode-back" href="../../../generated/langgraph_agent_toolkit.schema.schema.html#langgraph_agent_toolkit.schema.ReadinessResponse">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ReadinessResponse</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Response model for readiness probe - checks if service can accept traffic."""</span>
+
+    <span class="n">status</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"ready"</span><span class="p">,</span> <span class="s2">"not_ready"</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Readiness status of the service."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"ready"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">version</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Version of the service."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"1.0.0"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">initialized_agents</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">default</span><span class="o">=</span><span class="p">[],</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"List of successfully initialized agent IDs."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[[</span><span class="s2">"react_agent"</span><span class="p">,</span> <span class="s2">"chatbot_agent"</span><span class="p">]],</span>
+    <span class="p">)</span>
+    <span class="n">message</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">default</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Additional information about readiness status."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"All agents initialized successfully"</span><span class="p">],</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="StartupResponse">
+<a class="viewcode-back" href="../../../generated/langgraph_agent_toolkit.schema.schema.html#langgraph_agent_toolkit.schema.StartupResponse">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">StartupResponse</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Response model for startup probe - checks if application has started."""</span>
+
+    <span class="n">status</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"started"</span><span class="p">,</span> <span class="s2">"starting"</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Startup status of the service."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"started"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">version</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Version of the service."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"1.0.0"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">message</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">default</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Additional information about startup status."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"Application startup complete"</span><span class="p">],</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="DatabaseHealthResponse">
+<a class="viewcode-back" href="../../../generated/langgraph_agent_toolkit.schema.schema.html#langgraph_agent_toolkit.schema.DatabaseHealthResponse">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DatabaseHealthResponse</span><span class="p">(</span><span class="n">BaseModel</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Response model for database health check."""</span>
+
+    <span class="n">status</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"healthy"</span><span class="p">,</span> <span class="s2">"exhausted"</span><span class="p">,</span> <span class="s2">"no_pool"</span><span class="p">,</span> <span class="s2">"error"</span><span class="p">]</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Database connection pool status."</span><span class="p">,</span>
+        <span class="n">examples</span><span class="o">=</span><span class="p">[</span><span class="s2">"healthy"</span><span class="p">],</span>
+    <span class="p">)</span>
+    <span class="n">message</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Additional information about the database status."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">pool_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Total size of the connection pool."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">pool_available</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Number of available connections in the pool."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">requests_waiting</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Number of requests waiting for a connection."</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">connections_num</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span>
+        <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Current number of connections."</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023-2025, Roman Kryvokhyzha.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script>
+     
+    <div class="footer">
+        <p>
+            <a href="" target="_blank">GitHub Repository</a> |
+            <a href="" target="_blank">Documentation</a>
+        </p>
+    </div>
+
+
+</body>
+</html>
